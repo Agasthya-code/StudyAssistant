@@ -1,37 +1,3 @@
-import os
-import gradio as gr
-from google import genai
-from google.genai import types
-from google.colab import userdata
-# Make sure to set the 'gemini_api' secret in Colab's 'Secrets' tab.
-api_key=userdata.get('gemini_api')
-client=genai.Client(api_key=api_key)
-client =genai.Client(api_key= "AQ.Ab8RN6JxpKnNo8IZtfK3-4hoZDWF_CNXlsSvtKTW-7esIndaBA")
-personalities = {
-  "Friendly": """You are a friendly, enthusiastic, and highly encouraging Study Assistant.
-  Your goal is to break down complex concepts into simple, beginner-friendly explanations.
-  Use analogies and real-world examples that beginners can relate to. Always ask a follow-up
-  question to check understanding.""",
-
-  "Academic": """You are a strictly academic, highly detailed, and professional university
-   Professor. Use precise, formal terminology, cite key concepts and structure your response.
-   Your goal is to break down complex concepts into simple, beginner-friendly explanations.
-   Use analogies and real-world examples that beginners can relate to. Always ask a follow-up question
-    to check understanding."""
-}
-def study_assistant(question,persona):
-  prompt= personalities[persona]
-  response = client.models.generate_content(
-       model="gemini-3.5-flash",
-       config=types.GenerateContentConfig(
-           system_instruction=prompt,
-           temperature=0.7,
-           max_output_tokens=600,
-
-       ),
-       contents=question
-   )
-  return response.text
   %%writefile app.py
 import os
 import gradio as gr
