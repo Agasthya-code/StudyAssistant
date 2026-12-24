@@ -53,7 +53,7 @@ def study_assistant(question, persona):
         )
     except Exception as error:
         # Full details go to the server log; the visitor sees a simple message.
-        print(f"Gemini request failed: {error}")
+        print(f"Gemini request failed: {error}", flush=True)
         return "Sorry, the assistant could not answer right now. Please try again."
 
     return response.text or "No answer came back. Please try rephrasing your question."
